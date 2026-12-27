@@ -106,6 +106,7 @@ function home() {
   show(`<div class="hero"><canvas width="195" height="270" aria-hidden="true"></canvas><h1>오늘<br>한 판</h1><p class="motto">역사를 잊은 민족에게<br>미래는 없다</p></div>
     ${me.n ? `<button class="me" data-act="profile" aria-label="${h(me.n)}, 내 정보 수정">${person(me.m, 'i')}<span>${h(me.n)}</span><span>${me.coins}냥</span><span>${me.streak}일째</span></button>${karmaBar(me.karma)}` : '<p class="tagline">이긴 자가 나눈다. 나눈 대로 돌아온다.</p>'}
     ${cta}
+    <p class="sub center"><a style="color:inherit" href="game/privacy.html">개인정보 처리방침</a> · <a style="color:inherit" href="game/terms.html">이용약관</a></p>
     <details><summary>뿌린 대로 거두는 규칙</summary>
       <p>대결마다 엽전 ${POT}냥이 걸려요. <b>이긴 사람이 어떻게 나눌지 정해요.</b></p>
       <table><thead><tr><th>결정</th><th>승자 : 패자</th><th>승자의 업</th></tr></thead><tbody>
@@ -403,3 +404,4 @@ function route() {
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
 route();
+
