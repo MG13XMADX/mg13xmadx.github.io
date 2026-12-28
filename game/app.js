@@ -201,7 +201,7 @@ function home() {
     : `<p class="paper">지금 열린 ${STAIRS.length}계단을 모두 올랐어요. 다음 계단은 준비하고 있어요.</p>`}
     <button class="second" data-act="start">${duel}</button><p class="sub center">${play ? `오늘 점수 ${score(day, play)}점` : setFor(day).era ? `오늘의 역사: ${setFor(day).era}` : '질문 셋, 수수께끼 하나'}</p>`;
   const recent = Object.entries(state.matches).sort((x, y) => y[1].at - x[1].at).slice(0, 10);
-  show(`<div class="hero">${scene(me.o)}<canvas width="195" height="270" aria-hidden="true"></canvas><h1>오늘<br>한 판</h1><p class="motto">역사를 잊은 민족에게<br>미래는 없다</p></div>
+  show(`<div class="hero"><img class="place" src="game/img/${placeOf(me.o).file}.png" alt=""><canvas width="195" height="270" aria-hidden="true"></canvas><h1>오늘<br>한 판</h1><p class="motto">역사를 잊은 민족에게<br>미래는 없다</p></div>
     ${me.n ? `<button class="me" data-act="profile" aria-label="${h(me.n)}, 내 정보 수정">${person(me, 'i')}<span>${h(me.n)}</span><span>${me.coins}냥</span><span>${me.streak}일째</span></button>${karmaBar(me.karma)}` : ''}
     ${cta}
     <div class="duo"><button data-act="records">내 계단 기록</button>${providers.length ? '<button data-act="rank">전체 랭킹</button>' : ''}</div>
@@ -362,7 +362,7 @@ function stairResult() {
   const more = STAIRS[climb.top];
   const gift = passed && openedAt(n);
   show(`<h1 class="center">${passed ? `${n}계단에 올랐어요` : '아직 오르지 못했어요'}</h1>
-    <div class="steps" role="img" aria-label="${GOAL}계단 중 ${climb.top}계단">${Array.from({ length: 10 }, (_, k) => `<i class="${from + k + 1 <= at ? 'on' : ''}" style="height:${20 + k * 14}px">${from + k + 1 === at ? person(state.me, 'i') : ''}</i>`).join('')}</div>
+    <div class="steps" role="img" aria-label="${GOAL}계단 중 ${climb.top}계단">${scene(state.me.o)}${at === from ? `<i class="start">${person(state.me, 'full')}</i>` : ''}${Array.from({ length: 10 }, (_, k) => `<i class="${from + k + 1 <= at ? 'on' : ''}" style="height:${20 + k * 14}px">${from + k + 1 === at ? person(state.me, 'full') : ''}</i>`).join('')}</div>
     <div class="paper tally"><strong>${right * 10}점</strong><p>정답 ${right}개 <span>오답 ${PER_STAIR - right}개</span></p></div>
     <p class="center">${passed ? `${record?.once ? '한 번에 통과했어요! ' : record ? `${record.tries.length}번 만에 통과했어요. ` : ''}누적 ${sum.score.toLocaleString()}점` : left.length ? `${PASS * 10}점부터 올라가요. 틀린 문제의 답을 찾으면 다시 도전할 수 있어요.` : '오답 체크를 마쳤어요. 이제 다시 도전하세요.'}</p>
     ${passed ? '<p class="center rival" role="status"></p>' : ''}
