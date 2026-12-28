@@ -302,6 +302,12 @@ const lookUp = (items) => `<section><h2>궁금하면 찾아보세요</h2><ul cla
 const mixed = (options, i, tries) => { const by = (tries * (1 + (i % 3))) % 4; const all = options.map((o, k) => [o, k]); return [...all.slice(by), ...all.slice(0, by)]; };
 const mixedButtons = (options, i, tries) => `<div class="options">${mixed(options, i, tries).map(([o, k]) => `<button data-act="pick" data-v="${k}">${h(o)}</button>`).join('')}</div>`;
 
+const teachers = ['세종대왕', '정약용', '황희 정승', '신사임당'];
+function teacher(index) {
+  const id = index % teachers.length;
+  return `<div class="host teacher t${id}"><span>${teachers[id]}</span></div>`;
+}
+
 function stair() {
   const { climb } = state;
   if (!STAIRS[climb.top]) return home();
@@ -312,7 +318,7 @@ function stair() {
   const i = a.length;
   const tries = recordOf(state, n)?.tries.length ?? 0;
   return show(`<div class="play"><div class="track"><span>${n}계단${tries ? ` · ${tries + 1}번째` : ''}</span><i class="ten" role="img" aria-label="${PER_STAIR}문제 중 ${i + 1}번째">${items.map((_, k) => `<b class="${k < i ? 'on' : k === i ? 'now' : ''}"></b>`).join('')}</i></div>
-    <div class="host"></div><div class="talk"><p>${era} · ${items[i].work ? '작품과 기록' : level}</p><h1>${h(items[i].text)}</h1></div>${mixedButtons(items[i].options, i, tries)}
+    ${teacher((n - 1) * PER_STAIR + i + tries)}<div class="talk"><p>${era} · ${items[i].work ? '작품과 기록' : level}</p><h1>${h(items[i].text)}</h1></div>${mixedButtons(items[i].options, i, tries)}
     <button class="text" data-act="home">쉬었다 하기</button></div>`, {
     pick(v) {
       answerStair(state, Number(v));
@@ -334,7 +340,7 @@ function review() {
   const wrong = items.flatMap((x, k) => (x.answer === a[k] ? [] : [k]));
   const at = wrong.length - left.length;
   show(`<div class="play"><div class="track"><span>오답 체크</span><i class="ten" role="img" aria-label="틀린 ${wrong.length}문제 중 ${at + 1}번째">${wrong.map((_, k) => `<b class="${k < at ? 'on' : k === at ? 'now' : ''}"></b>`).join('')}</i></div>
-    <div class="host"></div><div class="talk"><p>${n}계단 · ${era}</p><h1>${h(q.text)}</h1></div>${optionButtons(q.options)}
+    ${teacher((n - 1) * PER_STAIR + at + 2)}<div class="talk"><p>${n}계단 · ${era}</p><h1>${h(q.text)}</h1></div>${optionButtons(q.options)}
     <p class="sub center">줄을 그은 답은 틀렸어요. 답을 찾아보세요.</p><button class="text" data-act="home">쉬었다 하기</button></div>`, {
     pick(v, el) {
       if (Number(v) !== q.answer) { el.classList.add('wrong'); el.disabled = true; return; }
@@ -505,7 +511,7 @@ function quiz(day, draft, next) {
     if (v < 0) toast('시간이 다 됐어요.');
     next();
   };
-  show(`<div class="play">${track(i, `질문 ${i + 1}`)}<div class="host"></div>${clock}<div class="talk"><p>${setFor(day).era ? `관장이 묻는 ${setFor(day).era}` : '관장'}</p><h1>${h(item.text)}</h1></div>${optionButtons(item.options)}</div>`, { pick: (v) => answer(Number(v)) }, 'host');
+  show(`<div class="play">${track(i, `질문 ${i + 1}`)}${teacher(i)}${clock}<div class="talk"><p>${setFor(day).era ? `${setFor(day).era}` : '오늘의 질문'}</p><h1>${h(item.text)}</h1></div>${optionButtons(item.options)}</div>`, { pick: (v) => answer(Number(v)) }, 'host');
   let left = () => 0;
   left = countdown(draft, QUIZ_SECONDS, () => answer(-1));
 }
